@@ -17,14 +17,17 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-      - name: Find project and build APK
+      - name: Regenerate clean Android project and build APK
         run: |
           unzip -o -q medha-ai.zip
           DIR=$(dirname "$(find . -name 'pubspec.yaml' | head -n 1)")
-          echo "Found Flutter project in: $DIR"
           cd "$DIR"
-          sed -i 's/9\.1\.[0-9]/8.7.3/g' android/settings.gradle* android/build.gradle* 2>/dev/null || true
-          sed -i 's/gradle-9\.[0-9.]*-/gradle-8.11.1-/g' android/gradle/wrapper/gradle-wrapper.properties 2>/dev/null || true
+          cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
+          cp -r android/app/src/main/res /tmp/res
+          rm -rf android
+          flutter create --platforms=android .
+          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp -r /tmp/res/* android/app/src/main/res/
           flutter pub get
           flutter build apk --release
           mkdir -p "$GITHUB_WORKSPACE/output"
