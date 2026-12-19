@@ -22,6 +22,7 @@ jobs:
           unzip -o -q medha-ai.zip
           DIR=$(dirname "$(find . -name 'pubspec.yaml' | head -n 1)")
           cd "$DIR"
+          cp "$GITHUB_WORKSPACE/main.dart" lib/main.dart
           cp -r android/app/src/main/res /tmp/res
           rm -rf android
           flutter create --platforms=android .
