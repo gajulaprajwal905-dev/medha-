@@ -532,18 +532,25 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
             lower.contains("tithi") ||
             lower.contains("rahu kalam") ||
             lower.contains("పంచాంగం");
-        final finalPrompt = isPanchang
+                 final finalPrompt = isPanchang
             ? "Give today's Hindu Panchang for $today in Bengaluru, India (Tithi, Nakshatra, Sunrise, Sunset, Rahu Kalam). Answer strictly in $detectedLang in 3 short sentences without markdown symbols."
             : "Detect the language of this query ($prompt) and answer clearly in $detectedLang in 2 to 3 short sentences without markdown or asterisks.";
 
-        final qaHost = 'generativelanguage.' + 'googleapis.com';
+        final bool isVertexKey = geminiApiKey.trim().startsWith('AQ.');
+        final String host = isVertexKey
+            ? ('aiplatform.' + 'googleapis.com')
+            : ('generativelanguage.' + 'googleapis.com');
+        final String path = isVertexKey
+            ? '/v1/publishers/google/models/gemini-2.5-flash:generateContent'
+            : '/v1beta/models/gemini-2.5-flash:generateContent';
+
         final res = await http.post(
-          Uri.https(qaHost, '/v1beta/models/gemini-2.5-flash:generateContent',
-              {'key': geminiApiKey}),
+          Uri.https(host, path, {'key': geminiApiKey.trim()}),
           headers: {"Content-Type": "application/json"},
           body: jsonEncode({
             "contents": [
               {
+                "role": "user",
                 "parts": [
                   {"text": finalPrompt}
                 ]
@@ -551,7 +558,13 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
             ]
           }),
         );
+
         final data = jsonDecode(res.body);
+        if (data["candidates"] == null || data["candidates"].isEmpty) {
+          final errMsg = data["error"]?["message"] ?? res.body;
+          throw Exception("API (${res.statusCode}): $errMsg");
+        }
+
         final answer = data["candidates"][0]["content"]["parts"][0]["text"]
             .toString()
             .replaceAll("*", "");
@@ -564,12 +577,11 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
         await _speak(answer, overrideLang: replyLang);
       }
     } catch (e) {
-      setState(() => _aiReply =
-          "Error: $e");
-
+      setState(() => _aiReply = "Error: $e");
     } finally {
       setState(() => _isLoading = false);
     }
+  }
   }
 
   @override
