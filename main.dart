@@ -40,8 +40,7 @@ class MedhaHomeScreen extends StatefulWidget {
 }
 
 class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
-  final String geminiApiKey =
-      "AQ.Ab8RN6KOj2rMQanZGRIlKauav1VUPRm7bJDtCpVSuZiRZUnZVA";
+  final String geminiApiKey = const String.fromEnvironment('GEMINI_API_KEY');
   final String newsApiKey = "pub_eb8f60c673fd487a88601b985462b486";
 
   final stt.SpeechToText _speech = stt.SpeechToText();
