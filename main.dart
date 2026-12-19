@@ -582,7 +582,6 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
       setState(() => _isLoading = false);
     }
   }
-  }
 
   @override
   void dispose() {
