@@ -237,7 +237,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
       final host = 'generativelanguage.' + 'googleapis.com';
       final res = await http.post(
-        Uri.https(host, '/v1beta/models/gemini-1.5-flash:generateContent',
+        Uri.https(host, '/v1beta/models/gemini-2.5-flash:generateContent',
             {'key': geminiApiKey}),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
@@ -443,7 +443,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
           final qaHost = 'generativelanguage.' + 'googleapis.com';
           final gRes = await http.post(
-            Uri.https(qaHost, '/v1beta/models/gemini-1.5-flash:generateContent',
+            Uri.https(qaHost, '/v1beta/models/gemini-2.5-flash:generateContent',
                 {'key': geminiApiKey}),
             headers: {"Content-Type": "application/json"},
             body: jsonEncode({
@@ -538,7 +538,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
         final qaHost = 'generativelanguage.' + 'googleapis.com';
         final res = await http.post(
-          Uri.https(qaHost, '/v1beta/models/gemini-1.5-flash:generateContent',
+          Uri.https(qaHost, '/v1beta/models/gemini-2.5-flash:generateContent',
               {'key': geminiApiKey}),
           headers: {"Content-Type": "application/json"},
           body: jsonEncode({
@@ -565,7 +565,8 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
       }
     } catch (e) {
       setState(() => _aiReply =
-          "Error connecting to service. Please check your API keys and internet.");
+          "Error: $e");
+
     } finally {
       setState(() => _isLoading = false);
     }
