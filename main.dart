@@ -179,7 +179,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
       final host = 'generativelanguage.' + 'googleapis.com';
       final res = await http.post(
-        Uri.https(host, '/v1beta/models/gemini-1.5-flash:generateContent',
+        Uri.https(host, '/v1beta/models/gemini-2.5-flash:generateContent',
             {'key': geminiApiKey}),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
