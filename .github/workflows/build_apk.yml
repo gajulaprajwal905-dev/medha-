@@ -19,6 +19,7 @@ jobs:
           channel: 'stable'
       - name: Find project and build APK
         run: |
+          unzip -o -q medha-ai.zip
           DIR=$(dirname "$(find . -name 'pubspec.yaml' | head -n 1)")
           echo "Found Flutter project in: $DIR"
           cd "$DIR"
