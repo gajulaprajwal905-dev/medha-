@@ -178,7 +178,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
       final host = 'generativelanguage.' + 'googleapis.com';
       final res = await http.post(
-        Uri.https(host, '/v1beta/models/gemini-2.5-flash:generateContent',
+        Uri.https(host, '/v1beta/models/gemini-2.5-flash-lite:generateContent',
             {'key': geminiApiKey}),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
@@ -236,7 +236,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
       final host = 'generativelanguage.' + 'googleapis.com';
       final res = await http.post(
-        Uri.https(host, '/v1beta/models/gemini-2.5-flash:generateContent',
+        Uri.https(host, '/v1beta/models/gemini-2.5-flash-lite :generateContent',
             {'key': geminiApiKey}),
         headers: {"Content-Type": "application/json"},
         body: jsonEncode({
@@ -442,7 +442,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
 
           final qaHost = 'generativelanguage.' + 'googleapis.com';
           final gRes = await http.post(
-            Uri.https(qaHost, '/v1beta/models/gemini-2.5-flash:generateContent',
+            Uri.https(qaHost, '/v1beta/models/gemini-2.5-flash-lite:generateContent',
                 {'key': geminiApiKey}),
             headers: {"Content-Type": "application/json"},
             body: jsonEncode({
@@ -540,8 +540,8 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
             ? ('aiplatform.' + 'googleapis.com')
             : ('generativelanguage.' + 'googleapis.com');
         final String path = isVertexKey
-            ? '/v1/publishers/google/models/gemini-2.5-flash:generateContent'
-            : '/v1beta/models/gemini-2.5-flash:generateContent';
+            ? '/v1/publishers/google/models/gemini-2.5-flash-lite:generateContent'
+            : '/v1beta/models/gemini-2.5-flash-lite:generateContent';
 
         final res = await http.post(
           Uri.https(host, path, {'key': geminiApiKey.trim()}),
