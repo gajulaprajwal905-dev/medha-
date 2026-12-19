@@ -1,4 +1,4 @@
- name: Build Medha APK
+name: Build Medha APK
 
 on:
   workflow_dispatch:
