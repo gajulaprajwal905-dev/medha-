@@ -41,7 +41,7 @@ class MedhaHomeScreen extends StatefulWidget {
 
 class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
   final String geminiApiKey =
-      "AQ.Ab8RN6I324R0IRW5TAVlQpkiSuT8EqWrHLHmhEwv-PTYuze-pw";
+      "AQ.Ab8RN6KOj2rMQanZGRIlKauav1VUPRm7bJDtCpVSuZiRZUnZVA";
   final String newsApiKey = "pub_eb8f60c673fd487a88601b985462b486";
 
   final stt.SpeechToText _speech = stt.SpeechToText();
@@ -536,7 +536,7 @@ class _MedhaHomeScreenState extends State<MedhaHomeScreen> {
             ? "Give today's Hindu Panchang for $today in Bengaluru, India (Tithi, Nakshatra, Sunrise, Sunset, Rahu Kalam). Answer strictly in $detectedLang in 3 short sentences without markdown symbols."
             : "Detect the language of this query ($prompt) and answer clearly in $detectedLang in 2 to 3 short sentences without markdown or asterisks.";
 
-        final bool isVertexKey = geminiApiKey.trim().startsWith('AQ.');
+        final bool isVertexKey = false;
         final String host = isVertexKey
             ? ('aiplatform.' + 'googleapis.com')
             : ('generativelanguage.' + 'googleapis.com');
