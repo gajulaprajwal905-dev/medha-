@@ -24,11 +24,10 @@ jobs:
           echo "Found Flutter project in: $DIR"
           cd "$DIR"
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --android-skip-build-dependency-validation
           mkdir -p "$GITHUB_WORKSPACE/output"
           cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/output/Medha.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: Medha_APK
           path: output/Medha.apk
-          
